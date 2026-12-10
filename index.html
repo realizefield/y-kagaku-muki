@@ -2638,6 +2638,7 @@ function viewFigs(m,arg){
 /* ---- 起動 ---- */
 shell();
 var h0=(location.hash||"").replace("#","");
-go(["home","study","cards","quiz","figs"].indexOf(h0)>=0?h0:"home");
+var m0=h0.match(/^study\/(\w+)$/);
+if(m0&&UMAP[m0[1]])go("study",{u:m0[1]});else go(["home","study","cards","quiz","figs"].indexOf(h0)>=0?h0:"home");
 })();
 </script></body></html>
